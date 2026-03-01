@@ -1,0 +1,6 @@
+.snapIndicatorCircle {
+  pointer-events: none;
+  /* Define fill/stroke using CSS variables later if needed */
+  /* Example: fill: var(--color-snap-indicator-fill, rgba(0, 100, 255, 0.1)); */
+  /* Example: stroke: var(--color-snap-indicator-stroke, rgba(0, 100, 255, 0.3)); */
+} 

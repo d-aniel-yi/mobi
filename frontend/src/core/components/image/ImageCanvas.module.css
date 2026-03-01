@@ -1,0 +1,15 @@
+.measurementCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.svgOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  z-index: 1;
+  /* Cursor will be managed by parent Box sx prop or effect */
+} 

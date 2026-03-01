@@ -1,0 +1,65 @@
+# Use an official NVIDIA CUDA base image that includes Python
+# Check https://hub.docker.com/r/nvidia/cuda for available tags
+# Using a tag that includes Python and is relatively recent.
+FROM nvidia/cuda:12.1.0-cudnn8-devel-ubuntu22.04
+
+# Avoid prompts from apt
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install prerequisites for adding PPAs and Python
+RUN apt-get update && apt-get install -y \
+    software-properties-common \
+    curl \
+    git \
+    build-essential \
+    libgl1-mesa-glx \
+    && rm -rf /var/lib/apt/lists/*
+
+# Add deadsnakes PPA for newer Python versions
+RUN add-apt-repository ppa:deadsnakes/ppa -y && apt-get update
+
+# Install Python 3.11 and necessary components (like -dev for build tools, -venv)
+RUN apt-get install -y \
+    python3.11 \
+    python3.11-dev \
+    python3.11-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install pip for Python 3.11
+RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
+
+# Set up alternatives to make python3.11 and its pip the default
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 && \
+    update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1 && \
+    update-alternatives --install /usr/bin/pip pip /usr/local/bin/pip 1 && \
+    update-alternatives --install /usr/bin/pip3 pip3 /usr/local/bin/pip 1
+
+# Verify versions (optional, for debugging build)
+RUN python --version && pip --version
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the requirements file first to leverage Docker cache
+COPY requirements.txt .
+
+# Install PyTorch with CUDA 12.1 support first
+# Check PyTorch website for the correct command for your CUDA version
+# This command should work with Python 3.11
+RUN pip install --no-cache-dir torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# Install other dependencies from requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the rest of the backend application code
+COPY . .
+
+# Ensure the entrypoint script is executable if you have one (e.g., wait-for-it.sh)
+# COPY ./scripts/wait-for-it.sh /usr/local/bin/wait-for-it.sh
+# RUN chmod +x /usr/local/bin/wait-for-it.sh
+
+# Expose the port the app runs on (if this worker also ran a server, not typical for Celery)
+# EXPOSE 8000
+
+# The command to run Celery worker will be provided in docker-compose.yml
+# Example: CMD ["celery", "-A", "app.services.task_queue.worker.celery_app", "worker", "-Q", "gpu_sam_queue", "-c", "1", "--loglevel=info", "--pool=solo"] 

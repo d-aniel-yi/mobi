@@ -1,0 +1,133 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mobi_backend
+    # Use env_file to load environment variables from .env in the backend folder
+    env_file:
+      - ./backend/.env
+    volumes:
+      # Named volume for uploads
+      - uploads:/app/uploads
+      # Mount models directory
+      - ./backend/models:/app/models
+      - ./backend:/app # For development: mount current code
+      - mobi_data:/var/lib/mobi
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - mobi_network
+    # Removed deploy.resources for GPU from here, as backend API itself might not need direct GPU reservation
+    # If it does for other reasons, it can be added back, but SAM is offloaded.
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000}
+    container_name: mobi_frontend
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:80" # Map host 3000 to container 80 (Nginx)
+    depends_on:
+      - backend
+    networks:
+      - mobi_network
+    # In development, you might want to use a volume and run the dev server
+    # volumes:
+    #   - ./frontend:/app
+    #   - /app/node_modules
+    # command: npm start # Runs the dev server instead of nginx
+
+  db:
+    image: postgres:15-alpine
+    container_name: mobi_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      # These should match the values expected by your backend
+      # It's STRONGLY recommended to move sensitive values like passwords
+      # to a separate .env file at the root and use 'env_file' here.
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-metrostudio}
+    ports:
+      - "5432:5432" # Expose PostgreSQL port only if needed for direct access
+    networks:
+      - mobi_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: mobi_redis
+    ports:
+      - "6379:6379" # Expose Redis port only if needed for direct access
+    networks:
+      - mobi_network
+
+  cpu_worker: # Renamed from 'worker' for clarity
+    build:
+      context: ./backend
+      dockerfile: Dockerfile # Uses the standard backend Dockerfile
+    container_name: mobi_cpu_worker
+    env_file:
+      - ./backend/.env
+    volumes:
+      - uploads:/app/uploads
+      - ./backend/models:/app/models
+      - ./backend:/app # For development: mount current code
+    # Command to start the celery worker for CPU-bound tasks from the default 'celery' queue
+    command: ["celery", "-A", "app.services.task_queue.worker.celery_app", "worker", "-Q", "celery", "--loglevel=info"]
+    depends_on:
+      - redis
+      - db
+    networks:
+      - mobi_network
+    # No GPU resources for this worker
+
+  gpu_worker: # New service for GPU tasks
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.gpu # Uses the new GPU-specific Dockerfile
+    container_name: mobi_gpu_worker
+    env_file:
+      - ./backend/.env
+    volumes:
+      - uploads:/app/uploads
+      - ./backend/models:/app/models
+      - ./backend:/app # For development: mount current code
+    # Command to start celery worker for GPU tasks from 'gpu_sam_queue'
+    # Using concurrency 1 and solo pool is often recommended for GPU tasks
+    command: ["celery", "-A", "app.services.task_queue.worker.celery_app", "worker", "-Q", "gpu_sam_queue", "-c", "1", "--pool=solo", "--loglevel=info"]
+    depends_on:
+      - redis
+      - db
+    networks:
+      - mobi_network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1 # Request 1 GPU
+              capabilities: [gpu]
+    # For older docker-compose versions or non-swarm deployments, you might need:
+    # runtime: nvidia 
+    # environment:
+    #   - NVIDIA_VISIBLE_DEVICES=all
+
+networks:
+  mobi_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  uploads:
+  mobi_data:

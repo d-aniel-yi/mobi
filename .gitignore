@@ -1,0 +1,113 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/build
+/dist
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+*.pt
+*.pth
+*.pth.tar
+*.pth.tar.gz
+*.pth.tar.xz
+*.pth.tar.bz2
+*.pth.tar.lzma
+*.pth.tar.lzma.gz
+
+# Virtual Environment
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log 
+
+
+backend/uploads/*
+backend/cache/*
+backend/debug_snake_output/*
+backend/debug_optimization_output/*
+# Deployment
+deployment_package/mobi-backend_image.tar
+deployment_package/mobi-frontend_image.tar
+private.pem
+frontend/reports/*
+
+# Internal planning and development docs (not for public repo)
+.planning/
+.dev-docs/
+.claude/
+
+# Environment files (actual values, not examples)
+/.env
+deployment_package/
+
+# PEM keys
+*.pem
+
+# IDE files
+.cursor/
+cursor.svg
+
+# Generated/debug files
+backend/.coverage
+backend_logs.txt
+diff_output.txt
+
+# Backup files
+*.bak
+
+# Nested directory artifact
+backend/backend/
+
+# Test data
+test_items/
+
+# Root-level dev artifacts
+/s
+/test_path_collision.py
+/test_path_normalization.py
+/test_upload_simulation.py
+/test_upload_trace.py

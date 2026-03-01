@@ -1,0 +1,26 @@
+.contentPanel {
+  /* position: absolute; */ /* Remove - Handled by parent now */
+  /* bottom: 32px; */     /* Remove - Handled by parent now */
+  z-index: 0; /* Keep z-index? Maybe remove too */
+  background-color: var(--tuxedo-background, #F8F8F8);
+  overflow: hidden;
+}
+
+.collapsibleContent {
+  transition: height 225ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expandedContent {
+  /* height: 400px; */
+  overflow: hidden;
+}
+
+.tabContent {
+  height: 100%;
+  overflow: auto;
+  display: none;
+}
+
+.activeTab {
+  display: block;
+} 

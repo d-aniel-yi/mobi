@@ -1,0 +1,52 @@
+.panelGroup {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+.resizeHandle {
+  background-color: transparent; /* Make handle invisible */
+  width: 4px; /* Keep thin for functionality */
+  height: 100%;
+  cursor: col-resize;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: none; /* Remove transition for invisible handles */
+}
+
+.resizeHandle:hover {
+  background-color: transparent; /* Keep invisible on hover */
+}
+
+.resizeHandle::after {
+  content: "";
+  display: none; /* Remove visual indicator completely */
+}
+
+/* New styles for nested vertical panel group */
+.nestedPanelGroup {
+  display: flex;
+  flex-direction: column; /* Set direction to vertical */
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Styles specifically for the vertical resize handle */
+.verticalResizeHandle {
+  width: 100%;
+  height: 1px; /* Make it a 1px border */
+  cursor: row-resize;
+  background-color: var(--tuxedo-border-color); /* Use tuxedo border color */
+  border: none; /* Remove any default border */
+}
+
+.verticalResizeHandle:hover {
+  background-color: var(--tuxedo-border-color); /* Keep same color on hover */
+}
+
+/* Remove the visual indicator for vertical handles */
+.verticalResizeHandle::after {
+  display: none; /* Remove visual indicator completely */
+} 

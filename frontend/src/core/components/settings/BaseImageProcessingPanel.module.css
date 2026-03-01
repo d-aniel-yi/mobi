@@ -1,0 +1,73 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  margin: 16px;
+  padding: 0;
+}
+
+.targetInfo {
+  margin-bottom: 16px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.errorAlert {
+  margin-bottom: 16px;
+}
+
+.successAlert {
+  margin-bottom: 16px;
+}
+
+.previewContainer {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.previewPaper {
+  padding: 8px;
+  background-color: #1e1e1e;
+  width: fit-content;
+  min-width: 220px;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewTitle {
+  display: block;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.loaderContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.errorText {
+  margin-bottom: 8px;
+}
+
+.previewImage {
+  max-width: 200px;
+  max-height: 150px;
+  border: 1px solid #333;
+}
+
+.previewCanvas {
+  max-width: 100%;
+  image-rendering: pixelated;
+  border: 1px solid #333;
+}
+
+.buttonsContainer {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+} 

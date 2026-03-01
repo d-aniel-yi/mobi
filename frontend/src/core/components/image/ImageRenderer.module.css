@@ -1,0 +1,37 @@
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.baseImageStyle {
+  position: absolute;
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  /* Apply transform via CSS variable */
+  transform: var(--image-transform, translate(0px, 0px) scale(1));
+  opacity: var(--image-opacity, 0);
+  visibility: var(--image-visibility, hidden);
+}
+
+.fallbackImage {
+  composes: baseImageStyle;
+  max-width: none;
+}
+
+.imageCanvas {
+  composes: baseImageStyle;
+  image-rendering: pixelated;
+  /* image-rendering: -moz-crisp-edges; */ /* Optional for Firefox */
+  /* image-rendering: crisp-edges; */ /* Optional for standards */
+}
+
+.loaderSpinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--loader-spinner-border-color, rgba(255, 255, 255, 0.3));
+  border-radius: 50%;
+  border-top-color: var(--loader-spinner-top-color, white);
+  animation: spin 1s ease-in-out infinite;
+}
+
+/* Keep loaderContainer styles in sx prop as it uses MUI Box */ 

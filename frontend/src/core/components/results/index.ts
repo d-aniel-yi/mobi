@@ -1,0 +1,1 @@
+export { default as ResultsTabContent } from '@core/components/results/ResultsTabContent';

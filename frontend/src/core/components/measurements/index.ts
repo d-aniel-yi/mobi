@@ -1,0 +1,1 @@
+export { default as MeasurementsTabContent } from '@core/components/measurements/MeasurementsTabContent';

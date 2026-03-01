@@ -1,0 +1,89 @@
+# Production Docker Compose Configuration
+# Use pre-built images, add restart policies, no source mounts.
+
+services:
+  backend:
+    # build: # Removed build section
+    image: mobi-backend:latest # Assumes image is named this locally or pulled
+    container_name: mobi_backend
+    restart: unless-stopped # Add restart policy
+    env_file:
+      - ./backend/.env
+    volumes:
+      - uploads:/app/uploads
+      - mobi_data:/var/lib/mobi # Persistent volume for last-seen timestamp
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - mobi_network
+
+  frontend:
+    # build: # Removed build section
+    image: mobi-frontend:latest # Assumes image is named this locally or pulled
+    container_name: mobi_frontend
+    restart: unless-stopped # Add restart policy
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - mobi_network
+
+  db:
+    image: postgres:15-alpine
+    container_name: mobi_db
+    restart: unless-stopped # Add restart policy
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-metrostudio}
+    ports:
+      - "5432:5432" 
+    networks:
+      - mobi_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: mobi_redis
+    restart: unless-stopped # Add restart policy
+    ports:
+      - "6379:6379" 
+    # Optional: Add volume for persistence if needed
+    # volumes:
+    #  - redis_data:/data
+    networks:
+      - mobi_network
+
+  worker:
+    # build: # Removed build section
+    image: mobi-backend:latest # Uses the same image as backend
+    container_name: mobi_worker
+    restart: unless-stopped # Add restart policy
+    env_file:
+      - ./backend/.env
+    volumes:
+      - uploads:/app/uploads
+    command: ["celery", "-A", "app.services.task_queue.worker.celery_app", "worker", "--loglevel=info"]
+    depends_on:
+      - redis
+      - db
+    networks:
+      - mobi_network
+
+networks:
+  mobi_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  uploads:
+  mobi_data:
+  # Optional: Add redis_data if volume added above
+  # redis_data: 

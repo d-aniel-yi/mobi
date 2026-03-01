@@ -1,0 +1,174 @@
+.toolbar {
+  min-height: 56px; /* More compact header */
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 8px; /* Reduced from 16px */
+  padding-right: 8px; /* Reduced from 16px */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  color: #D9A16A; /* tuxedo-accent */
+  margin-right: 16px; /* Reduced from 32px */
+  cursor: pointer;
+  font-size: 2.875rem; /* Increased by 15% from 2.5rem */
+  letter-spacing: 0.5px; /* Added for better text appearance */
+}
+
+.logoIcon {
+  margin-right: 16px; /* Reduced from 32px */
+  height: 55.2px; /* Increased by 15% from 48px */
+  width: auto; /* Maintain aspect ratio */
+}
+
+.menuButton {
+  text-transform: none;
+  min-width: auto;
+  color: #F8F8F8; /* tuxedo-white */
+}
+
+.menuButton:hover {
+  background-color: rgba(217, 161, 106, 0.1); /* tuxedo-accent with opacity */
+}
+
+.divider {
+  margin-left: 16px;
+  margin-right: 16px;
+  background-color: var(--tuxedo-divider, #2D2D2D);
+}
+
+.toolsContainer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolDivider {
+  margin-left: 8px;
+  margin-right: 8px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  align-self: stretch;
+  background-color: var(--tuxedo-divider, #2D2D2D);
+}
+
+.folderIndicator {
+  display: flex;
+  align-items: center;
+  background-color: #2D2D2D; /* tuxedo-gray */
+  border-radius: 4px;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 0.75rem;
+  color: #F8F8F8; /* tuxedo-white */
+}
+
+.folderIcon {
+  font-size: 0.875rem;
+  margin-right: 4px;
+  color: #D9A16A; /* tuxedo-accent */
+}
+
+.spacer {
+  flex-grow: 1;
+}
+
+.rightButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.actionButton {
+  text-transform: none;
+  color: #F8F8F8 !important; /* tuxedo-white */
+}
+
+.actionButton:hover {
+  background-color: rgba(217, 161, 106, 0.1) !important; /* tuxedo-accent with opacity */
+}
+
+.selectedTool {
+  background-color: #2D2D2D; /* tuxedo-gray */
+}
+
+.toolGroup {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.pathModeButton {
+  margin-right: -6px;
+  padding: 4px;
+}
+
+.pathMenuButton {
+  padding: 4px;
+  border: none;
+}
+
+/* Menu Items */
+.menuIcon {
+  margin-right: 8px;
+  font-size: 1rem;
+  color: #D9A16A; /* tuxedo-accent */
+}
+
+/* Path/Polygon Tool Specific */
+.toolGroupContainer {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.toolGroupContainerSelected {
+  border: 1px solid #D9A16A; /* tuxedo-accent */
+  background-color: rgba(217, 161, 106, 0.1); /* tuxedo-accent with opacity */
+}
+
+.toolGroupButton {
+  margin-right: -6px;
+  padding: 4px;
+}
+
+.toolGroupButtonSelected {
+  color: #D9A16A; /* tuxedo-accent */
+}
+
+.toolGroupMenuButton {
+  padding: 4px;
+  border: none;
+}
+
+.toolGroupMenuButtonSelected {
+  color: #D9A16A; /* tuxedo-accent */
+}
+
+/* General Tool Buttons */
+.toolButton {
+  color: #F8F8F8; /* tuxedo-white */
+}
+
+.toolButtonSelected {
+  background-color: #2D2D2D; /* tuxedo-gray */
+  color: #D9A16A; /* tuxedo-accent */
+}
+
+/* Menu Styles */
+.menuItem {
+  color: #F8F8F8; /* tuxedo-white */
+}
+
+.menuItem:hover {
+  background-color: rgba(217, 161, 106, 0.1); /* tuxedo-accent with opacity */
+}
+
+.menuItemIcon {
+  margin-right: 8px;
+  font-size: 1rem;
+  color: #D9A16A; /* tuxedo-accent */
+} 

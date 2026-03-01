@@ -1,0 +1,50 @@
+# docker-compose.dev.yml
+# Development specific overrides
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+  backend:
+    # Override command to use --reload
+    command: ["uvicorn", "app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      # Mount local source code (merges with volumes in base docker-compose.yml)
+      - ./backend:/app
+    # Ports, env_file, depends_on, networks, deploy, other volumes are inherited
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+      args:
+        - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000}
+    environment:
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8000}
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "3005:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    # Enable hot reloading
+    stdin_open: true
+    tty: true
+    # Depends_on, networks are inherited
+
+  cpu_worker:
+    # No command override needed, celery usually watches for code changes
+    volumes:
+      # Mount local source code (merges with volumes in base docker-compose.yml)
+      - ./backend:/app
+    # Env_file, depends_on, networks, deploy, other volumes are inherited
+
+  gpu_worker:
+    volumes:
+      # Mount local source code (merges with volumes in base docker-compose.yml)
+      - ./backend:/app
+    # Command, env_file, depends_on, networks, deploy, other volumes are inherited from base docker-compose.yml
+
+# Networks and base volumes are defined in the main docker-compose.yml 

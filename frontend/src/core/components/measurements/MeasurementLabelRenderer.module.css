@@ -1,0 +1,21 @@
+.measurementLabel {
+  /* Static styles */
+  paint-order: stroke;
+  stroke: var(--color-text-outline, #FFFFFF); /* Use variable for color */
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  pointer-events: none;
+
+  /* Dynamic styles via CSS variables or classes */
+  stroke-width: var(--label-outline-width, 1px); /* Default value, will be overridden */
+  opacity: var(--label-opacity, 1.0); /* Use variable for opacity */
+}
+
+.active {
+  opacity: var(--label-opacity-active, 0.7); /* Override opacity when active */
+}
+
+.interactive {
+  cursor: move; /* Show move cursor when the label is interactive/draggable */
+  pointer-events: all; /* Ensure the element can receive pointer events */
+} 

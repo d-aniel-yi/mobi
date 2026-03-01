@@ -1,0 +1,5 @@
+# Environment variables (secrets)
+.env
+
+# Do NOT ignore .env.example — it is safe to commit
+!.env.example

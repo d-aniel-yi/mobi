@@ -1,0 +1,59 @@
+# --- Core Web Framework ---
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.9
+
+# --- Image Processing & Numerics ---
+numpy==1.26.2
+opencv-python==4.8.1.78 # For general CV tasks
+# opencv-python-headless # Use this *instead* of opencv-python on servers without GUI
+scipy==1.11.4
+pillow==10.3.0
+tifffile==2023.9.26 # Metadata extraction
+scikit-image==0.22.0 # Added for Active Contour Models (Snakes)
+
+# --- Segmentation (SAM) ---
+# Note: Install PyTorch version compatible with your CUDA setup.
+# See: https://pytorch.org/get-started/locally/
+torch
+torchvision
+torchaudio
+segment-anything
+
+# --- Authentication & Security ---
+python-jose[cryptography]==3.3.0
+passlib==1.7.4
+bcrypt==3.1.7
+
+# --- Configuration & Validation ---
+python-dotenv==1.0.0
+pydantic==2.5.2
+pydantic-settings==2.1.0
+
+# --- Database ---
+sqlalchemy==2.0.40
+psycopg2-binary==2.9.9 # For PostgreSQL
+alembic==1.13.1 # For migrations
+
+# --- Background Tasks ---
+celery[redis]==5.4.0 # Using redis as the broker and result backend
+redis==5.0.7 # Redis client library
+gevent==24.2.1 # Required for gevent worker pool on Windows
+asgiref==3.8.1 # Provides ASGI compatibility layer, sometimes needed for async tasks
+
+# --- Testing ---
+pytest==7.4.3
+httpx==0.25.2 # For async requests in tests
+pytest-mock # Assuming this is needed based on test code
+pytest-asyncio # Added for running async tests
+pytest-cov # Added for code coverage
+Faker==25.2.0 # Added for generating fake data in tests
+
+# --- Optional (Legacy/Specific Features) ---
+pytesseract==0.3.10 # For OCR
+# numpy # Duplicate removed
+# opencv-python # Duplicate removed
+# scipy # Duplicate removed
+# numpy # Duplicate removed
+# opencv-python-headless # Duplicate removed
+# scipy # Duplicate removed

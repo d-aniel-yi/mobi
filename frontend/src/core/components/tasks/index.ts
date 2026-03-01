@@ -1,0 +1,1 @@
+export { default as TasksTabContent } from '@core/components/tasks/TasksTabContent';

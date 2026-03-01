@@ -1,0 +1,114 @@
+.container {
+  width: 100%;
+  position: relative;
+}
+
+.panel {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--tuxedo-background, #F8F8F8);
+  height: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.panelContent {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: white;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  padding-left: 32px;
+  padding-right: 32px;
+  flex-shrink: 0;
+}
+
+.dimensionsText {
+  font-family: monospace;
+  color: #e0e0e0;
+}
+
+.divider {
+  margin-left: 16px;
+  margin-right: 16px;
+  background-color: var(--tuxedo-divider, #2D2D2D);
+}
+
+.buttonGroup {
+  height: 100%;
+  margin-right: 8px;
+  margin-left: 8px;
+}
+
+.tabButton {
+  color: #e0e0e0;
+  text-transform: none;
+  font-size: 0.75rem;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-radius: 0;
+  border-color: transparent;
+  width: 200px;
+  justify-content: center;
+}
+
+.tabButton:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.tabButton:disabled {
+  color: #757575;
+}
+
+.tabButtonActive {
+  color: #90caf9;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.spacer {
+  flex-grow: 1;
+}
+
+.toggleButton {
+  margin-right: 8px;
+  padding: 2px;
+  color: #90caf9;
+}
+
+/* Styles for the new layout in BottomBar.tsx */
+.contentContainer {
+  width: 100%;
+  background-color: var(--tuxedo-background, #F8F8F8);
+  position: relative;
+}
+
+.resizeHandleHorizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: transparent;
+  cursor: ns-resize;
+  z-index: 11;
+  transition: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resizeHandleHorizontal:hover {
+  background-color: transparent;
+}
+
+/* Remove the grip visualization dots */
+.resizeHandleHorizontal::before,
+.resizeHandleHorizontal::after {
+  display: none;
+} 

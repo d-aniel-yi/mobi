@@ -1,0 +1,92 @@
+services:
+  backend-test:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    working_dir: /app
+    command: >
+      bash -c "
+        echo 'Setting up test environment...'
+        echo 'Waiting for PostgreSQL to be ready...'
+        # Try to use pg_isready if available, otherwise just use sleep
+        if command -v pg_isready >/dev/null 2>&1; then
+          until pg_isready -h db-test -U postgres >/dev/null 2>&1; do
+            echo 'PostgreSQL is unavailable - sleeping'
+            sleep 2
+          done
+          echo 'PostgreSQL is ready (confirmed with pg_isready)!'
+        else
+          # If pg_isready is not available, just sleep
+          echo 'pg_isready not available - sleeping for 5 seconds instead'
+          sleep 5
+          echo 'Assuming PostgreSQL is ready now!'
+        fi
+        
+        # Print environment information for debugging
+        echo 'Python information:'
+        python --version
+        echo 'Environment variables:'
+        echo PYTHONPATH=$PYTHONPATH
+        echo 'Current directory structure:'
+        find . -type d -name __pycache__ -prune -o -type d | sort
+        
+        # Run the tests
+        echo 'Running tests...'
+        cd /app && python -m pytest tests/crud/test_crud_msop.py tests/api/test_msop_api.py -v
+      "
+    volumes:
+      - ./backend:/app
+    environment:
+      - ENV=test
+      - POSTGRES_DB=metrostudio_test
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_SERVER=db-test
+      - POSTGRES_PORT=5432
+      - CORS_ORIGINS=["*"]
+      - PYTHONPATH=/app
+    depends_on:
+      db-test:
+        condition: service_healthy
+
+  frontend-test:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development 
+    working_dir: /app
+    command: sh -c "npm run jest -- --clearCache && npm run jest" # Clear cache then run tests
+    volumes:
+      # Mount the source code. 
+      # This is useful if you want to see test reports generated in the container,
+      # or if your build process in Dockerfile is minimal and relies on mounted code.
+      # If your Dockerfile's build stage already copies all necessary code and builds, 
+      # you might not strictly need this for just running tests, 
+      # but it doesn't hurt for consistency with local dev.
+      - ./frontend:/app
+      # Important: Prevent host node_modules from overwriting container's node_modules
+      # This ensures that the dependencies installed inside the Docker image are used.
+      - /app/node_modules 
+    environment:
+      - NODE_ENV=test
+      # Add any other environment variables your frontend tests might need
+
+  db-test:
+    image: postgres:14
+    environment:
+      - POSTGRES_DB=metrostudio
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5433:5432"  # Map to a different port than your main DB to avoid conflicts
+    volumes:
+      - postgres-test-data:/var/lib/postgresql/data
+      - ./docker/test-db-init.sql:/docker-entrypoint-initdb.d/test-db-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-test-data: 

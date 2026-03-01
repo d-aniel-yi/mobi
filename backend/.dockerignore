@@ -1,0 +1,43 @@
+.env
+.venv
+venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+.coverage
+metrostudio.db
+metrostudio.db-journal
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+dist/
+*.egg-info/
+.project
+.pydevproject
+.settings/
+*.DS_Store
+.git
+.gitignore
+.gitattributes
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln
+*.userosscache
+*.log
+*.tmp
+*.swp
+.cursor/
+
+# Potentially large data or model files not needed in the final image
+# (Adjust if these are needed at runtime and not mounted via volumes)
+# models/ # If models are very large and you mount them instead
+# data/
+# debug_optimization_output/
+# uploads/ # Typically mounted as a volume, not copied into the image 

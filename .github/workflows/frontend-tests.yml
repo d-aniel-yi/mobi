@@ -1,0 +1,82 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [ main, exp ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-tests.yml'
+  pull_request:
+    branches: [ main, exp ]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-tests.yml'
+
+# Add permissions here
+permissions:
+  checks: write
+  contents: read # Typically needed for checkout
+
+jobs:
+  test-frontend:
+    name: Test Frontend
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Specify your Node.js version, align with your dev environment
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # If your tests require a build (e.g., for some integration tests or if not using next/jest properly)
+      # - name: Build Next.js app
+      #   run: npm run build
+
+      - name: Run Jest tests
+        run: npm test
+
+      - name: Publish Test Report
+        uses: dorny/test-reporter@v1
+        if: success() || failure()
+        with:
+          name: Frontend Jest Tests
+          path: frontend/reports/jest/junit.xml
+          reporter: jest-junit
+          fail-on-error: 'true'
+
+      - name: Generate Coverage Summary for GitHub Summary
+        if: success() || failure() # Always run to show coverage, even if tests failed
+        run: |
+          echo "### Test Coverage Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ -f "frontend/reports/coverage/coverage-summary.json" ]; then
+            echo "| Lines | Statements | Branches | Functions |" >> $GITHUB_STEP_SUMMARY
+            echo "| :---- | :--------- | :------- | :-------- |" >> $GITHUB_STEP_SUMMARY
+            jq -r '[.total.lines.pct, .total.statements.pct, .total.branches.pct, .total.functions.pct] | @tsv' frontend/reports/coverage/coverage-summary.json | \
+              awk '{printf "| %s%% | %s%% | %s%% | %s%% |\n", $1, $2, $3, $4}' >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "[View Full Coverage Report (HTML)](./lcov-report/index.html) (Download artifact to view)" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "Coverage summary file not found." >> $GITHUB_STEP_SUMMARY
+          fi
+        shell: bash
+
+      - name: Upload Coverage Report Artifact
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage-report
+          path: frontend/reports/coverage/lcov-report # The HTML report is usually in lcov-report
+          retention-days: 7 

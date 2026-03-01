@@ -1,0 +1,41 @@
+.pointGroup {
+  /* pointer-events: all; Set on individual circles where needed */
+}
+
+.pointCircle {
+  pointer-events: all; /* Base circle is interactive */
+  fill: var(--point-fill-color, black);
+  stroke: var(--point-stroke-color, darkgray);
+  stroke-width: var(--point-stroke-width, 1px);
+  r: var(--point-radius, 3px);
+  vector-effect: non-scaling-stroke;
+}
+
+.hoverGlow {
+  pointer-events: none;
+  fill: var(--point-hover-glow-color, rgba(0, 150, 255, 0.2));
+  r: var(--point-hover-glow-radius, 6px);
+}
+
+.hoverOutline {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--point-hover-stroke-color, rgb(0, 150, 255));
+  stroke-width: var(--point-stroke-width, 1px); /* Use same variable as base stroke */
+  r: var(--point-radius, 3px); /* Use same variable as base radius */
+  vector-effect: non-scaling-stroke;
+}
+
+.selectionOutline {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--point-select-stroke-color, blue);
+  stroke-width: var(--point-select-stroke-width, 1.5px);
+  r: var(--point-select-radius, 5px);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Potential modifier class if needed, e.g., for stroke width difference on selection */
+/* .selected {
+  --point-stroke-width: 1.5px; /* Example override *
+} */ 
